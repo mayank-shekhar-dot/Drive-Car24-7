@@ -105,38 +105,235 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
   const imageIds=['photo-1492144534655-ae79c964c9d7','photo-1503376780353-7e6692767b70','photo-1494976388531-d1058494cdd8','photo-1502877338535-766e1452684a','photo-1519641471654-76ce0107ad1b','photo-1533473359331-0135ef1b58bf','photo-1552519507-da3b142c6e3d','photo-1606664515524-ed2f786a0bd6','photo-1603386329225-868f9b1ee6f0','photo-1617469767053-d3b523a0b982','photo-1549317661-bd32c8ce0db2','photo-1590362891991-f776e747a588','photo-1597404294360-feeeda04612e','photo-1511919884226-fd3cad34687c'];
   const photo=(id,w)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+(w||900)+'&q=84';
   const galleryFor=(seed)=>[0,1,2,3].map((n)=>photo(imageIds[(seed+n*3)%imageIds.length],900));
-  const usedCars=[
-    {name:'Hyundai Grand i10 Asta',year:2014,fuel:'Petrol',transmission:'Manual',registration:'BR',price:235000,description:'4th owner, 80,000 km driven.',seed:0},
-    {name:'Hyundai Verna SX (O)',year:2018,fuel:'Petrol',transmission:'Manual',registration:'BR',price:770000,description:'2nd owner, 37,000 km driven.',seed:1},
-    {name:'Maruti Suzuki Baleno Delta',year:2017,fuel:'Petrol',transmission:'Manual',registration:'BR',price:380000,description:'3rd owner, 43,000 km driven.',seed:2},
-    {name:'Hyundai i20 Sportz',year:2015,fuel:'Petrol',transmission:'Manual',registration:'BR',price:309000,description:'3rd owner, 60,000 km driven.',seed:3},
-    {name:'Maruti Suzuki Swift ZDI',year:2016,fuel:'Diesel',transmission:'Manual',registration:'BR',price:340000,description:'2nd owner, 1,30,000 km driven.',seed:4},
-    {name:'Maruti Suzuki Swift Dzire',year:2013,fuel:'Petrol',transmission:'Manual',registration:'BR',price:245000,description:'1st owner, 1,30,000 km driven.',seed:5},
-    {name:'Hyundai Creta EX Petrol',year:2023,fuel:'Petrol',transmission:'Manual',registration:'BR',price:880000,description:'1st owner, 43,000 km driven.',seed:6},
-    {name:'Maruti Suzuki Wagon R LXI',year:2016,fuel:'Petrol',transmission:'Manual',registration:'BR',price:255000,description:'50,000 km driven.',seed:7},
-    {name:'Maruti Suzuki Wagon R',year:2012,fuel:'Petrol',transmission:'Manual',registration:'BR',price:170000,description:'1,02,000 km driven.',seed:8},
-    {name:'Maruti Suzuki Alto 800 LXI',year:2017,fuel:'Petrol',transmission:'Manual',registration:'BR',price:185000,description:'71,000 km driven.',seed:9},
-    {name:'Maruti Suzuki Alto 800 VXI',year:2013,fuel:'Petrol',transmission:'Manual',registration:'BR',price:155000,description:'3rd owner, 1,27,000 km driven.',seed:10},
-    {name:'Maruti Suzuki Alto 800 VXI',year:2013,fuel:'Petrol',transmission:'Manual',registration:'BR',price:145000,description:'2nd owner, 69,000 km driven.',seed:11},
-    {name:'Hyundai Santro Magna',year:2021,fuel:'Petrol',transmission:'Manual',registration:'BR',price:375000,description:'1st owner, 69,000 km driven.',seed:12}
-  ].map(c=>({...c,images:galleryFor(c.seed)}));
-  const newCars=[
-    {name:'Tata Curvv',year:2026,fuel:'Petrol',transmission:'Automatic',registration:'BR',price:1799000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:10},
-    {name:'Mahindra Thar ROXX',year:2026,fuel:'Diesel',transmission:'Automatic',registration:'BR',price:2199000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:11},
-    {name:'Hyundai Creta',year:2026,fuel:'Petrol',transmission:'Automatic',registration:'BR',price:1599000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:12},
-    {name:'Kia Seltos',year:2026,fuel:'Diesel',transmission:'Automatic',registration:'BR',price:1799000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:13},
-    {name:'Toyota Urban Cruiser Hyryder',year:2026,fuel:'Hybrid',transmission:'Automatic',registration:'BR',price:1949000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:2},
-    {name:'MG Astor',year:2026,fuel:'Petrol',transmission:'Automatic',registration:'BR',price:1499000,description:'A new-model demonstration listing. Confirm variant and on-road price with the dealership.',seed:5}
-  ].map(c=>({...c,images:galleryFor(c.seed+4)}));
+  const localInventory=[
+  {
+    "slug": "2014-maruti-alto-vxi",
+    "brand": "Maruti Suzuki",
+    "model": "Alto",
+    "variant": "VXI",
+    "year": 2014,
+    "owner": "1st",
+    "filename": "Alto2014VXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Alto2014VXI-1.png", "images/Alto2014VXI-2.png", "images/Alto2014VXI-3.png", "images/Alto2014VXI-4.png", "images/Alto2014VXI-5.png", "images/Alto2014VXI-6.png"
+    ]
+  },
+  {
+    "slug": "2013-maruti-alto-vxi",
+    "brand": "Maruti Suzuki",
+    "model": "Alto",
+    "variant": "VXI",
+    "year": 2013,
+    "owner": "2nd",
+    "filename": "Alto2013VXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "2nd owner · KM: ______ · Petrol",
+    "highlights": [
+      "2nd owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Alto2013VXI-1.png", "images/Alto2013VXI-2.png", "images/Alto2013VXI-3.png", "images/Alto2013VXI-4.png", "images/Alto2013VXI-5.png", "images/Alto2013VXI-6.png"
+    ]
+  },
+  {
+    "slug": "2019-maruti-alto-k10",
+    "brand": "Maruti Suzuki",
+    "model": "Alto K10",
+    "variant": "",
+    "year": 2019,
+    "owner": "3rd",
+    "filename": "AltoK102019.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "3rd owner · KM: ______ · Petrol",
+    "highlights": [
+      "3rd owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/AltoK102019-1.png", "images/AltoK102019-2.png", "images/AltoK102019-3.png", "images/AltoK102019-4.png", "images/AltoK102019-5.png", "images/AltoK102019-6.png"
+    ]
+  },
+  {
+    "slug": "2016-maruti-wagon-r-lxi",
+    "brand": "Maruti Suzuki",
+    "model": "Wagon R",
+    "variant": "LXI",
+    "year": 2016,
+    "owner": "1st",
+    "filename": "WagonR2016LXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/WagonR2016LXI-1.png", "images/WagonR2016LXI-2.png", "images/WagonR2016LXI-3.png", "images/WagonR2016LXI-4.png", "images/WagonR2016LXI-5.png", "images/WagonR2016LXI-6.png"
+    ]
+  },
+  {
+    "slug": "2021-maruti-dzire-vxi",
+    "brand": "Maruti Suzuki",
+    "model": "Dzire",
+    "variant": "VXI",
+    "year": 2021,
+    "owner": "1st",
+    "filename": "Dzire2021VXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Dzire2021VXI-1.png", "images/Dzire2021VXI-2.png", "images/Dzire2021VXI-3.png", "images/Dzire2021VXI-4.png", "images/Dzire2021VXI-5.png", "images/Dzire2021VXI-6.png"
+    ]
+  },
+  {
+    "slug": "2018-maruti-dzire-lxi",
+    "brand": "Maruti Suzuki",
+    "model": "Dzire",
+    "variant": "LXI",
+    "year": 2018,
+    "owner": "1st",
+    "filename": "Dzire2018LXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Dzire2018LXI-1.png", "images/Dzire2018LXI-2.png", "images/Dzire2018LXI-3.png", "images/Dzire2018LXI-4.png", "images/Dzire2018LXI-5.png", "images/Dzire2018LXI-6.png"
+    ]
+  },
+  {
+    "slug": "2020-maruti-dzire-vxi",
+    "brand": "Maruti Suzuki",
+    "model": "Dzire",
+    "variant": "VXI",
+    "year": 2020,
+    "owner": "1st",
+    "filename": "Dzire2020VXI.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Dzire2020VXI-1.png", "images/Dzire2020VXI-2.png", "images/Dzire2020VXI-3.png", "images/Dzire2020VXI-4.png", "images/Dzire2020VXI-5.png", "images/Dzire2020VXI-6.png"
+    ]
+  },
+  {
+    "slug": "2018-hyundai-grand-i10-asta",
+    "brand": "Hyundai",
+    "model": "Grand i10",
+    "variant": "Asta",
+    "year": 2018,
+    "owner": "1st",
+    "filename": "Grandi10Asta2018.png",
+    "type": "Used",
+    "body": "",
+    "km": null,
+    "fuel": "Petrol",
+    "transmission": "Not specified",
+    "state": "",
+    "city": "",
+    "price": null,
+    "status": "Available",
+    "note": "1st owner · KM: ______ · Petrol",
+    "highlights": [
+      "1st owner",
+      "Petrol",
+      "KM: ______"
+    ],
+    "images": [
+      "images/Grandi10Asta2018-1.png", "images/Grandi10Asta2018-2.png", "images/Grandi10Asta2018-3.png", "images/Grandi10Asta2018-4.png", "images/Grandi10Asta2018-5.png", "images/Grandi10Asta2018-6.png"
+    ]
+  }
+];
+  const usedCars=localInventory.map((c,i)=>({name:[c.brand,c.model,c.variant].filter(Boolean).join(' '),year:c.year,fuel:c.fuel,transmission:c.transmission,registration:c.state||'',price:c.price,description:c.note||'',images:c.images,detailPage:'car-'+c.slug+'.html',seed:i}));
+  const newCars=[];
   const formatINR=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
   const activeCars=new Map();let lastFocused=null;const modal=document.getElementById('car-modal');
-  function renderCarousel(cars,id){const target=document.getElementById(id);target.innerHTML=cars.map((car,index)=>'<article class="car-card" data-car-id="'+id+'-'+index+'"><div class="car-image-wrap"><img class="car-image" src="'+car.images[0]+'" alt="'+car.name+' — demonstration vehicle" loading="lazy"><span class="image-count">01 / 04</span><span class="demo-tag">Demo listing</span><button class="image-arrow prev" type="button" data-image-step="-1" aria-label="Previous image of '+car.name+'">‹</button><button class="image-arrow next" type="button" data-image-step="1" aria-label="Next image of '+car.name+'">›</button></div><div class="car-info"><div class="car-topline"><h3 class="car-name">'+car.name+'</h3><span class="state-badge">'+car.registration+'</span></div><p class="car-meta">'+car.fuel+' <span aria-hidden="true">·</span> '+car.transmission+'</p><p class="car-price">'+formatINR(car.price)+' <small>demo price</small></p><div class="car-bottom"><span class="car-year">'+car.year+' model</span><button class="text-link details-button" type="button" data-details="'+id+'-'+index+'">View Details <span aria-hidden="true">→</span></button></div></div></article>').join('');cars.forEach((c,i)=>activeCars.set(id+'-'+i,c));}
+  function renderCarousel(cars,id){const target=document.getElementById(id);target.innerHTML=cars.map((car,index)=>'<article class="car-card" data-car-id="'+id+'-'+index+'"><div class="car-image-wrap"><img class="car-image" src="'+car.images[0]+'" alt="'+car.name+' — demonstration vehicle" loading="lazy"><span class="image-count">01 / '+String(car.images.length).padStart(2,'0')+'</span><span class="demo-tag">'+(car.detailPage?'Available':'Demo listing')+'</span><'+(car.images.length>1?'button class="image-arrow prev" type="button" data-image-step="-1" aria-label="Previous image of '+car.name+'">‹</button><button class="image-arrow next" type="button" data-image-step="1" aria-label="Next image of '+car.name+'">›</button>':'')+'</div><div class="car-info"><div class="car-topline"><h3 class="car-name">'+car.name+'</h3><span class="state-badge">'+car.registration+'</span></div><p class="car-meta">'+car.fuel+' <span aria-hidden="true">·</span> '+car.transmission+'</p><p class="car-price">'+(car.price?formatINR(car.price)+' <small>listed price</small>':'Price on Request')+'</p><div class="car-bottom"><span class="car-year">'+car.year+' model</span>'+(car.detailPage?'<a class="text-link" href="'+car.detailPage+'">View Details <span aria-hidden="true">→</span></a>':'<button class="text-link details-button" type="button" data-details="'+id+'-'+index+'">View Details <span aria-hidden="true">→</span></button>')+'</div></div></article>').join('');cars.forEach((c,i)=>activeCars.set(id+'-'+i,c));}
   renderCarousel(usedCars,'used-carousel');renderCarousel(newCars,'new-carousel');
   function showNotice(text){const n=document.getElementById('notice');n.textContent=text;n.classList.add('show');clearTimeout(showNotice.timer);showNotice.timer=setTimeout(()=>n.classList.remove('show'),4200)}
   document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>{const track=document.getElementById(btn.dataset.scroll);track.scrollBy({left:Number(btn.dataset.dir)*(track.clientWidth*.82),behavior:'smooth'})}));
   document.querySelectorAll('.carousel').forEach(track=>{let down=false,startX=0,scrollLeft=0;track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){down=true;startX=e.pageX;scrollLeft=track.scrollLeft;track.classList.add('dragging')}});window.addEventListener('pointerup',()=>{down=false;track.classList.remove('dragging')});track.addEventListener('pointermove',e=>{if(down){track.scrollLeft=scrollLeft-(e.pageX-startX);e.preventDefault()}})});
   document.addEventListener('click',e=>{const step=e.target.closest('[data-image-step]');if(step){e.preventDefault();e.stopPropagation();const card=step.closest('.car-card');const key=card.dataset.carId;const car=activeCars.get(key);const img=card.querySelector('.car-image');let index=Number(img.dataset.index||0);index=(index+Number(step.dataset.imageStep)+car.images.length)%car.images.length;img.dataset.index=index;img.src=car.images[index];card.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0');return}const details=e.target.closest('[data-details]');if(details){openDetails(details.dataset.details,details)}});
-  document.querySelectorAll('.car-image-wrap').forEach(wrap=>{let timer;wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const card=wrap.closest('.car-card'),car=activeCars.get(card.dataset.carId),img=wrap.querySelector('.car-image');let index=Number(img.dataset.index||0);timer=setInterval(()=>{index=(index+1)%car.images.length;img.dataset.index=index;img.src=car.images[index];wrap.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0')},1150)});wrap.addEventListener('pointerleave',()=>{clearInterval(timer);const img=wrap.querySelector('.car-image');img.dataset.index='0';img.src=activeCars.get(wrap.closest('.car-card').dataset.carId).images[0];wrap.querySelector('.image-count').textContent='01 / 04'})});
+  document.querySelectorAll('.car-image-wrap').forEach(wrap=>{let timer;wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const card=wrap.closest('.car-card'),car=activeCars.get(card.dataset.carId),img=wrap.querySelector('.car-image');let index=Number(img.dataset.index||0);timer=setInterval(()=>{index=(index+1)%car.images.length;img.dataset.index=index;img.src=car.images[index];wrap.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0')},1150)});wrap.addEventListener('pointerleave',()=>{clearInterval(timer);const img=wrap.querySelector('.car-image');img.dataset.index='0';img.src=activeCars.get(wrap.closest('.car-card').dataset.carId).images[0];wrap.querySelector('.image-count').textContent='01 / '+String(activeCars.get(wrap.closest('.car-card').dataset.carId).images.length).padStart(2,'0')})});
   function openDetails(key,trigger){const car=activeCars.get(key);if(!car)return;lastFocused=trigger;document.querySelector('.modal-label').textContent=car.live?'Drive Cars 24/7 listing':'Demonstration listing';document.getElementById('modal-car-name').textContent=car.name;document.getElementById('modal-price').textContent=formatINR(car.price)+(car.live?'':' · demo');document.getElementById('modal-description').textContent=car.description;document.getElementById('modal-image').src=car.images[0];document.getElementById('modal-image').alt=car.name+' demonstration listing';document.getElementById('modal-specs').innerHTML=[['Year',car.year],['Fuel',car.fuel],['Transmission',car.transmission],['Registration',car.registration]].map(s=>'<div class="modal-spec"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join('');document.getElementById('modal-thumbs').innerHTML=car.images.map((src,i)=>'<button type="button" class="modal-thumb" data-modal-image="'+src+'" aria-label="Show vehicle image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>').join('');modal.showModal()}
   document.getElementById('modal-thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-modal-image]');if(b){document.getElementById('modal-image').src=b.dataset.modalImage}});document.querySelector('.modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(lastFocused)lastFocused.focus()});document.getElementById('modal-contact').addEventListener('click',()=>modal.close());
   const root=document.documentElement,themeBtn=document.querySelector('.theme-toggle'),mobileTheme=document.querySelector('.mobile-theme');function setTheme(theme){root.dataset.theme=theme;try{localStorage.setItem('cars247-theme',theme)}catch(e){}const label=theme==='dark'?'Switch to light theme':'Switch to dark theme';themeBtn.setAttribute('aria-label',label);mobileTheme.textContent=label;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#080909':'#f3f2ed'}setTheme((function(){try{return localStorage.getItem('cars247-theme')}catch(e){return null}})()||'dark');function toggleTheme(){setTheme(root.dataset.theme==='dark'?'light':'dark')}themeBtn.addEventListener('click',toggleTheme);mobileTheme.addEventListener('click',toggleTheme);

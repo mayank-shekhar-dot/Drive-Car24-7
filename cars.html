@@ -89,7 +89,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
       <aside class="bc-filters" id="bc-filters" aria-label="Car filters">
         <div class="bc-drawer-head"><strong>Filters</strong><button class="bc-x" id="bc-filter-close" type="button" aria-label="Close filters">×</button></div>
         <div class="bc-f-group"><h3 class="bc-f-title">Categories</h3><div class="bc-cats" id="bc-cats"></div></div>
-        <div class="bc-f-group"><h3 class="bc-f-title">Price Range</h3><p class="bc-price-label" id="bc-price-label"></p><input type="range" id="bc-range" min="0" max="5000000" step="50000" value="5000000" aria-label="Maximum price"><div class="bc-pair"><input class="bc-input" id="bc-min" inputmode="numeric" placeholder="Min ₹" aria-label="Minimum price"><input class="bc-input" id="bc-max" inputmode="numeric" placeholder="Max ₹" aria-label="Maximum price"></div></div>
+        <div class="bc-f-group" hidden><h3 class="bc-f-title">Price Range</h3><p class="bc-price-label" id="bc-price-label"></p><input type="range" id="bc-range" min="0" max="5000000" step="50000" value="5000000" aria-label="Maximum price"><div class="bc-pair"><input class="bc-input" id="bc-min" inputmode="numeric" placeholder="Min ₹" aria-label="Minimum price"><input class="bc-input" id="bc-max" inputmode="numeric" placeholder="Max ₹" aria-label="Maximum price"></div></div>
         <div class="bc-f-group"><h3 class="bc-f-title">Make</h3><select class="bc-input" id="bc-make" aria-label="Make"></select></div>
         <div class="bc-f-group"><h3 class="bc-f-title">Year</h3><select class="bc-input" id="bc-year" aria-label="Year"></select></div>
         <div class="bc-f-group"><h3 class="bc-f-title">State</h3><select class="bc-input" id="bc-state" aria-label="Registration state"></select></div>
@@ -152,7 +152,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
   document.querySelectorAll('.carousel').forEach(track=>{let down=false,startX=0,scrollLeft=0;track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){down=true;startX=e.pageX;scrollLeft=track.scrollLeft;track.classList.add('dragging')}});window.addEventListener('pointerup',()=>{down=false;track.classList.remove('dragging')});track.addEventListener('pointermove',e=>{if(down){track.scrollLeft=scrollLeft-(e.pageX-startX);e.preventDefault()}})});
   document.addEventListener('click',e=>{const step=e.target.closest('[data-image-step]');if(step){e.preventDefault();e.stopPropagation();const card=step.closest('.car-card');const key=card.dataset.carId;const car=activeCars.get(key);const img=card.querySelector('.car-image');let index=Number(img.dataset.index||0);index=(index+Number(step.dataset.imageStep)+car.images.length)%car.images.length;img.dataset.index=index;img.src=car.images[index];card.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0');return}const details=e.target.closest('[data-details]');if(details){openDetails(details.dataset.details,details)}});
   document.querySelectorAll('.car-image-wrap').forEach(wrap=>{let timer;wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const card=wrap.closest('.car-card'),car=activeCars.get(card.dataset.carId),img=wrap.querySelector('.car-image');let index=Number(img.dataset.index||0);timer=setInterval(()=>{index=(index+1)%car.images.length;img.dataset.index=index;img.src=car.images[index];wrap.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0')},1150)});wrap.addEventListener('pointerleave',()=>{clearInterval(timer);const img=wrap.querySelector('.car-image');img.dataset.index='0';img.src=activeCars.get(wrap.closest('.car-card').dataset.carId).images[0];wrap.querySelector('.image-count').textContent='01 / '+String(activeCars.get(wrap.closest('.car-card').dataset.carId).images.length).padStart(2,'0')})});
-  function openDetails(key,trigger){const car=activeCars.get(key);if(!car)return;lastFocused=trigger;document.querySelector('.modal-label').textContent=car.live?'Drive Cars 24/7 listing':'Demonstration listing';document.getElementById('modal-car-name').textContent=car.name;document.getElementById('modal-price').textContent=formatINR(car.price)+(car.live?'':' · demo');document.getElementById('modal-description').textContent=car.description;document.getElementById('modal-image').src=car.images[0];document.getElementById('modal-image').alt=car.name+' demonstration listing';document.getElementById('modal-specs').innerHTML=[['Year',car.year],['Fuel',car.fuel],['Transmission',car.transmission],['Registration',car.registration]].map(s=>'<div class="modal-spec"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join('');document.getElementById('modal-thumbs').innerHTML=car.images.map((src,i)=>'<button type="button" class="modal-thumb" data-modal-image="'+src+'" aria-label="Show vehicle image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>').join('');modal.showModal()}
+  function openDetails(key,trigger){const car=activeCars.get(key);if(!car)return;lastFocused=trigger;document.querySelector('.modal-label').textContent=car.live?'Drive Cars 24/7 listing':'Demonstration listing';document.getElementById('modal-car-name').textContent=car.name;document.getElementById('modal-price').textContent='Price on Request';document.getElementById('modal-description').textContent=car.description;document.getElementById('modal-image').src=car.images[0];document.getElementById('modal-image').alt=car.name+' demonstration listing';document.getElementById('modal-specs').innerHTML=[['Year',car.year],['Fuel',car.fuel],['Transmission',car.transmission],['Registration',car.registration]].map(s=>'<div class="modal-spec"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join('');document.getElementById('modal-thumbs').innerHTML=car.images.map((src,i)=>'<button type="button" class="modal-thumb" data-modal-image="'+src+'" aria-label="Show vehicle image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>').join('');modal.showModal()}
   document.getElementById('modal-thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-modal-image]');if(b){document.getElementById('modal-image').src=b.dataset.modalImage}});document.querySelector('.modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(lastFocused)lastFocused.focus()});document.getElementById('modal-contact').addEventListener('click',()=>modal.close());
   const root=document.documentElement,themeBtn=document.querySelector('.theme-toggle'),mobileTheme=document.querySelector('.mobile-theme');function setTheme(theme){root.dataset.theme=theme;try{localStorage.setItem('cars247-theme',theme)}catch(e){}const label=theme==='dark'?'Switch to light theme':'Switch to dark theme';themeBtn.setAttribute('aria-label',label);mobileTheme.textContent=label;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#080909':'#f3f2ed'}setTheme((function(){try{return localStorage.getItem('cars247-theme')}catch(e){return null}})()||'dark');function toggleTheme(){setTheme(root.dataset.theme==='dark'?'light':'dark')}themeBtn.addEventListener('click',toggleTheme);mobileTheme.addEventListener('click',toggleTheme);
   const menuBtn=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');menuBtn.addEventListener('click',()=>{const open=menuBtn.getAttribute('aria-expanded')!=='true';menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');mobileMenu.classList.toggle('open',open)});mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu')}));
@@ -190,7 +190,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -217,7 +217,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -244,7 +244,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -271,7 +271,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -298,7 +298,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -325,7 +325,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -352,7 +352,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -379,7 +379,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -403,8 +403,10 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
 
     function norm(c,i,live){
       const name=c.name||[c.brand,c.model,c.variant].filter(Boolean).join(' ');
-      const imgs=(c.images&&c.images.length)?c.images:(c.image?[c.image]:galleryFor(i*2+(c.seed||0)));
-      return {id:'bc-'+i,key:(name+'-'+c.year).toLowerCase().replace(/[^a-z0-9]+/g,'-'),slug:c.slug||(name+'-'+c.year).toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:name,brand:c.brand||name.split(' ')[0],year:c.year,km:c.km==null?null:c.km,price:c.price==null?null:c.price,detailPage:c.detailPage||'',fuel:c.fuel,trans:c.transmission,state:c.state||c.registration||'',city:c.city||'',body:c.body||'',type:c.type||'',status:c.status||'Available',featured:!!c.featured,images:imgs,description:c.note||c.description||'Contact Drive Cars 24/7 to confirm price, availability and paperwork.',live:live,order:i};
+      const fileBase=c.filename?String(c.filename).replace(/\.[^.]+$/,''):'';
+      const localImgs=fileBase?Array.from({length:Number(c.imageCount)||6},(_,n)=>fileBase+(n+1)+'.png'):[];
+      const imgs=(c.images&&c.images.length)?c.images:(c.image?[c.image]:(localImgs.length?localImgs:galleryFor(i*2+(c.seed||0))));
+      return {id:'bc-'+i,key:(name+'-'+c.year).toLowerCase().replace(/[^a-z0-9]+/g,'-'),slug:c.slug||(name+'-'+c.year).toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:name,brand:c.brand||name.split(' ')[0],year:c.year,km:c.km==null?null:c.km,price:c.price==null?null:c.price,detailPage:c.detailPage||('car-'+(c.slug||(name+'-'+c.year).toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.html'),fuel:c.fuel,trans:c.transmission,state:c.state||c.registration||'',city:c.city||'',body:c.body||'',type:c.type||'',status:c.status||'Available',featured:!!c.featured,images:imgs,description:c.note||c.description||'Contact Drive Cars 24/7 to confirm price, availability and paperwork.',live:live,order:i};
     }
 
     function renderCats(){
@@ -435,7 +437,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
       const loc=[c.city,c.state].filter(Boolean).join(', ');
       const wa='https://wa.me/917004779667?text='+encodeURIComponent('Hello Drive Cars 24/7, I am interested in the '+c.year+' '+c.name+'. Please share the price and availability.');
       const saved=S.saved.has(c.key);
-      return '<article class="bc-card"><div class="bc-img"><img src="'+esc(c.images[0])+'" alt="'+esc(c.name)+'" loading="lazy">'+badge+'<button class="bc-heart'+(saved?' on':'')+'" type="button" data-save="'+esc(c.key)+'" aria-pressed="'+saved+'" aria-label="Save '+esc(c.name)+'">'+ic.heart+'</button></div><div class="bc-info"><h3 class="bc-name"><a href="'+(c.detailPage||('car.html?id='+encodeURIComponent(c.slug)))+'">'+esc(c.name)+'</a></h3><p class="bc-sub">'+esc(c.year)+(km?' <span aria-hidden="true">·</span> '+km:'')+'</p><p class="bc-price">'+(c.price>0?formatINR(c.price):'Price on Request')+'</p><div class="bc-specs"><span>'+ic.fuel+esc(c.fuel)+'</span><span>'+ic.gear+esc(c.trans)+'</span></div>'+(loc?'<p class="bc-loc">'+ic.pin+esc(loc)+'</p>':'')+'<div class="bc-actions"><a class="btn btn-small" href="'+(c.detailPage||('car.html?id='+encodeURIComponent(c.slug)))+'">View Details</a><a class="btn btn-small btn-outline" href="'+wa+'" target="_blank" rel="noopener">Enquire</a></div></div></article>';
+      return '<article class="bc-card"><div class="bc-img"><img src="'+esc(c.images[0])+'" alt="'+esc(c.name)+'" loading="lazy">'+badge+'<button class="bc-heart'+(saved?' on':'')+'" type="button" data-save="'+esc(c.key)+'" aria-pressed="'+saved+'" aria-label="Save '+esc(c.name)+'">'+ic.heart+'</button></div><div class="bc-info"><h3 class="bc-name"><a href="'+(c.detailPage||('car.html?id='+encodeURIComponent(c.slug)))+'">'+esc(c.name)+'</a></h3><p class="bc-sub">'+esc(c.year)+(km?' <span aria-hidden="true">·</span> '+km:'')+'</p><p class="bc-price">'+'Price on Request'+'</p><div class="bc-specs"><span>'+ic.fuel+esc(c.fuel)+'</span><span>'+ic.gear+esc(c.trans)+'</span></div>'+(loc?'<p class="bc-loc">'+ic.pin+esc(loc)+'</p>':'')+'<div class="bc-actions"><a class="btn btn-small" href="'+(c.detailPage||('car.html?id='+encodeURIComponent(c.slug)))+'">View Details</a><a class="btn btn-small btn-outline" href="'+wa+'" target="_blank" rel="noopener">Enquire</a></div></div></article>';
     }
     function renderPages(n){
       const el=$('bc-pages');if(n<=1){el.innerHTML='';return}

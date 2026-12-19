@@ -118,7 +118,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -145,7 +145,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -172,7 +172,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -199,7 +199,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -226,7 +226,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -253,7 +253,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -280,7 +280,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -307,7 +307,7 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     "body": "",
     "km": null,
     "fuel": "Petrol",
-    "transmission": "Not specified",
+    "transmission": "Manual",
     "state": "",
     "city": "",
     "price": null,
@@ -323,18 +323,18 @@ dialog{width:min(900px,calc(100% - 28px));max-height:min(88vh,850px);padding:0;b
     ]
   }
 ];
-  const usedCars=localInventory.map((c,i)=>({name:[c.brand,c.model,c.variant].filter(Boolean).join(' '),year:c.year,fuel:c.fuel,transmission:c.transmission,registration:c.state||'',price:c.price,description:c.note||'',images:c.images,detailPage:'car-'+c.slug+'.html',seed:i}));
+  const usedCars=localInventory.map((c,i)=>{const base=c.filename?String(c.filename).replace(/\.[^.]+$/,''):'';const images=(c.images&&c.images.length)?c.images:(base?Array.from({length:Number(c.imageCount)||6},(_,n)=>base+(n+1)+'.png'):[]);return {name:[c.brand,c.model,c.variant].filter(Boolean).join(' '),year:c.year,fuel:c.fuel,transmission:c.transmission,registration:c.state||'',price:c.price,description:c.note||'',images,detailPage:'car-'+c.slug+'.html',seed:i}});
   const newCars=[];
   const formatINR=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
   const activeCars=new Map();let lastFocused=null;const modal=document.getElementById('car-modal');
-  function renderCarousel(cars,id){const target=document.getElementById(id);target.innerHTML=cars.map((car,index)=>'<article class="car-card" data-car-id="'+id+'-'+index+'"><div class="car-image-wrap"><img class="car-image" src="'+car.images[0]+'" alt="'+car.name+' — demonstration vehicle" loading="lazy"><span class="image-count">01 / '+String(car.images.length).padStart(2,'0')+'</span><span class="demo-tag">'+(car.detailPage?'Available':'Demo listing')+'</span><'+(car.images.length>1?'button class="image-arrow prev" type="button" data-image-step="-1" aria-label="Previous image of '+car.name+'">‹</button><button class="image-arrow next" type="button" data-image-step="1" aria-label="Next image of '+car.name+'">›</button>':'')+'</div><div class="car-info"><div class="car-topline"><h3 class="car-name">'+car.name+'</h3><span class="state-badge">'+car.registration+'</span></div><p class="car-meta">'+car.fuel+' <span aria-hidden="true">·</span> '+car.transmission+'</p><p class="car-price">'+(car.price?formatINR(car.price)+' <small>listed price</small>':'Price on Request')+'</p><div class="car-bottom"><span class="car-year">'+car.year+' model</span>'+(car.detailPage?'<a class="text-link" href="'+car.detailPage+'">View Details <span aria-hidden="true">→</span></a>':'<button class="text-link details-button" type="button" data-details="'+id+'-'+index+'">View Details <span aria-hidden="true">→</span></button>')+'</div></div></article>').join('');cars.forEach((c,i)=>activeCars.set(id+'-'+i,c));}
+  function renderCarousel(cars,id){const target=document.getElementById(id);target.innerHTML=cars.map((car,index)=>'<article class="car-card" data-car-id="'+id+'-'+index+'"><div class="car-image-wrap"><img class="car-image" src="'+car.images[0]+'" alt="'+car.name+' — demonstration vehicle" loading="lazy"><span class="image-count">01 / '+String(car.images.length).padStart(2,'0')+'</span><span class="demo-tag">'+(car.detailPage?'Available':'Demo listing')+'</span><'+(car.images.length>1?'button class="image-arrow prev" type="button" data-image-step="-1" aria-label="Previous image of '+car.name+'">‹</button><button class="image-arrow next" type="button" data-image-step="1" aria-label="Next image of '+car.name+'">›</button>':'')+'</div><div class="car-info"><div class="car-topline"><h3 class="car-name">'+car.name+'</h3><span class="state-badge">'+car.registration+'</span></div><p class="car-meta">'+car.fuel+' <span aria-hidden="true">·</span> '+car.transmission+'</p><p class="car-price">'+'Price on Request'+'</p><div class="car-bottom"><span class="car-year">'+car.year+' model</span>'+(car.detailPage?'<a class="text-link" href="'+car.detailPage+'">View Details <span aria-hidden="true">→</span></a>':'<button class="text-link details-button" type="button" data-details="'+id+'-'+index+'">View Details <span aria-hidden="true">→</span></button>')+'</div></div></article>').join('');cars.forEach((c,i)=>activeCars.set(id+'-'+i,c));}
   renderCarousel(usedCars,'used-carousel');renderCarousel(newCars,'new-carousel');
   function showNotice(text){const n=document.getElementById('notice');n.textContent=text;n.classList.add('show');clearTimeout(showNotice.timer);showNotice.timer=setTimeout(()=>n.classList.remove('show'),4200)}
   document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>{const track=document.getElementById(btn.dataset.scroll);track.scrollBy({left:Number(btn.dataset.dir)*(track.clientWidth*.82),behavior:'smooth'})}));
   document.querySelectorAll('.carousel').forEach(track=>{let down=false,startX=0,scrollLeft=0;track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){down=true;startX=e.pageX;scrollLeft=track.scrollLeft;track.classList.add('dragging')}});window.addEventListener('pointerup',()=>{down=false;track.classList.remove('dragging')});track.addEventListener('pointermove',e=>{if(down){track.scrollLeft=scrollLeft-(e.pageX-startX);e.preventDefault()}})});
   document.addEventListener('click',e=>{const step=e.target.closest('[data-image-step]');if(step){e.preventDefault();e.stopPropagation();const card=step.closest('.car-card');const key=card.dataset.carId;const car=activeCars.get(key);const img=card.querySelector('.car-image');let index=Number(img.dataset.index||0);index=(index+Number(step.dataset.imageStep)+car.images.length)%car.images.length;img.dataset.index=index;img.src=car.images[index];card.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0');return}const details=e.target.closest('[data-details]');if(details){openDetails(details.dataset.details,details)}});
   document.querySelectorAll('.car-image-wrap').forEach(wrap=>{let timer;wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const card=wrap.closest('.car-card'),car=activeCars.get(card.dataset.carId),img=wrap.querySelector('.car-image');let index=Number(img.dataset.index||0);timer=setInterval(()=>{index=(index+1)%car.images.length;img.dataset.index=index;img.src=car.images[index];wrap.querySelector('.image-count').textContent=String(index+1).padStart(2,'0')+' / '+String(car.images.length).padStart(2,'0')},1150)});wrap.addEventListener('pointerleave',()=>{clearInterval(timer);const img=wrap.querySelector('.car-image');img.dataset.index='0';img.src=activeCars.get(wrap.closest('.car-card').dataset.carId).images[0];wrap.querySelector('.image-count').textContent='01 / '+String(activeCars.get(wrap.closest('.car-card').dataset.carId).images.length).padStart(2,'0')})});
-  function openDetails(key,trigger){const car=activeCars.get(key);if(!car)return;lastFocused=trigger;document.querySelector('.modal-label').textContent=car.live?'Drive Cars 24/7 listing':'Demonstration listing';document.getElementById('modal-car-name').textContent=car.name;document.getElementById('modal-price').textContent=formatINR(car.price)+(car.live?'':' · demo');document.getElementById('modal-description').textContent=car.description;document.getElementById('modal-image').src=car.images[0];document.getElementById('modal-image').alt=car.name+' demonstration listing';document.getElementById('modal-specs').innerHTML=[['Year',car.year],['Fuel',car.fuel],['Transmission',car.transmission],['Registration',car.registration]].map(s=>'<div class="modal-spec"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join('');document.getElementById('modal-thumbs').innerHTML=car.images.map((src,i)=>'<button type="button" class="modal-thumb" data-modal-image="'+src+'" aria-label="Show vehicle image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>').join('');modal.showModal()}
+  function openDetails(key,trigger){const car=activeCars.get(key);if(!car)return;lastFocused=trigger;document.querySelector('.modal-label').textContent=car.live?'Drive Cars 24/7 listing':'Demonstration listing';document.getElementById('modal-car-name').textContent=car.name;document.getElementById('modal-price').textContent='Price on Request';document.getElementById('modal-description').textContent=car.description;document.getElementById('modal-image').src=car.images[0];document.getElementById('modal-image').alt=car.name+' demonstration listing';document.getElementById('modal-specs').innerHTML=[['Year',car.year],['Fuel',car.fuel],['Transmission',car.transmission],['Registration',car.registration]].map(s=>'<div class="modal-spec"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join('');document.getElementById('modal-thumbs').innerHTML=car.images.map((src,i)=>'<button type="button" class="modal-thumb" data-modal-image="'+src+'" aria-label="Show vehicle image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>').join('');modal.showModal()}
   document.getElementById('modal-thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-modal-image]');if(b){document.getElementById('modal-image').src=b.dataset.modalImage}});document.querySelector('.modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(lastFocused)lastFocused.focus()});document.getElementById('modal-contact').addEventListener('click',()=>modal.close());
   const root=document.documentElement,themeBtn=document.querySelector('.theme-toggle'),mobileTheme=document.querySelector('.mobile-theme');function setTheme(theme){root.dataset.theme=theme;try{localStorage.setItem('cars247-theme',theme)}catch(e){}const label=theme==='dark'?'Switch to light theme':'Switch to dark theme';themeBtn.setAttribute('aria-label',label);mobileTheme.textContent=label;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#080909':'#f3f2ed'}setTheme((function(){try{return localStorage.getItem('cars247-theme')}catch(e){return null}})()||'dark');function toggleTheme(){setTheme(root.dataset.theme==='dark'?'light':'dark')}themeBtn.addEventListener('click',toggleTheme);mobileTheme.addEventListener('click',toggleTheme);
   const menuBtn=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');menuBtn.addEventListener('click',()=>{const open=menuBtn.getAttribute('aria-expanded')!=='true';menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');mobileMenu.classList.toggle('open',open)});mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu')}));
